@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+/* Safe area utility classes for Notch & Edge-to-Edge Android/iOS PWA */
+.safe-top {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.safe-left {
+  padding-left: max(1rem, env(safe-area-inset-left));
+}
+
+.safe-right {
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #000000;
+  color: #f1f5f9;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* Custom reader scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Reader Theme Specific Overrides */
+.theme-oled {
+  background-color: #000000 !important;
+  color: #e2e8f0;
+}
+
+.theme-starstream {
+  background-color: #060a14 !important;
+  color: #e2e8f0;
+}
+
+.theme-midnight {
+  background-color: #04050a !important;
+  color: #e2e8f0;
+}
+
+.theme-sepia {
+  background-color: #16120e !important;
+  color: #ded6ca;
+}
+
+.theme-paper {
+  background-color: #f7f3e8 !important;
+  color: #221f1d;
+}
+
+.theme-paper p {
+  color: #221f1d !important;
+}
+
+.theme-paper header h1 {
+  color: #1a1715 !important;
+}
+
+.theme-lavender {
+  background-color: #100c19 !important;
+  color: #f3e8ff;
+}
+
+.theme-forest {
+  background-color: #07110d !important;
+  color: #ecfdf5;
+}
+
+.theme-light {
+  background-color: #ffffff !important;
+  color: #0f172a;
+}
+
+.theme-light p {
+  color: #0f172a !important;
+}
+
+.theme-light header h1 {
+  color: #020617 !important;
+}
