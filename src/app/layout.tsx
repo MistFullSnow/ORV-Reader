@@ -33,8 +33,14 @@ export const metadata: Metadata = {
     'screen-orientation': 'natural',
   },
   icons: {
-    icon: '/favicon.ico',
-    apple: '/icon512_rounded.png',
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon512_rounded.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
   },
 };
 
@@ -53,6 +59,7 @@ export default function RootLayout({
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
       </head>
       <body
         className="font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200"
