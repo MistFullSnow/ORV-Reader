@@ -275,8 +275,9 @@ export const ReaderView: React.FC<ReaderViewProps> = ({ chapterDoc, allChapters 
 
       {/* Main Reading Container */}
       <main
-        className="mx-auto px-4 sm:px-6 pt-20 pb-36 transition-all duration-200 safe-top safe-bottom relative z-10"
+        className="mx-auto px-4 sm:px-6 pb-36 transition-all duration-200 safe-bottom relative z-10"
         style={{
+          paddingTop: 'calc(max(env(safe-area-inset-top, 0px), 0.75rem) + 4.75rem)',
           maxWidth: `${settings.maxWidth}px`,
           fontSize: `${settings.fontSize}px`,
           lineHeight: `${settings.lineHeight}`,

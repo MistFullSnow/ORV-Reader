@@ -25,7 +25,12 @@ export const StarStreamChannelHUD: React.FC<StarStreamChannelHUDProps> = ({
   }, []);
 
   return (
-    <div className="fixed top-14 right-3 z-30 select-none animate-in fade-in slide-in-from-top-2 duration-300">
+    <div
+      className="fixed right-3 z-30 select-none animate-in fade-in slide-in-from-top-2 duration-300"
+      style={{
+        top: 'calc(max(env(safe-area-inset-top, 0px), 0.75rem) + 3.25rem)',
+      }}
+    >
       {collapsed ? (
         <button
           type="button"
