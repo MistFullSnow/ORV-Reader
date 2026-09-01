@@ -9,6 +9,7 @@ import { ReaderToolbar } from './ReaderToolbar';
 import { ChapterDrawer } from './ChapterDrawer';
 import { SettingsModal } from './SettingsModal';
 import { StarStreamBackground } from '@/components/cinematic/StarStreamBackground';
+import { StarStreamChannelHUD } from '@/components/interactive/StarStreamChannelHUD';
 import { PWAInstallBanner } from '@/components/pwa/PWAInstallBanner';
 import {
   getStoredState,
@@ -233,8 +234,16 @@ export const ReaderView: React.FC<ReaderViewProps> = ({ chapterDoc, allChapters 
       onTouchEnd={handleTouchEnd}
       onClick={handleContentClick}
     >
-      {/* Background Star Stream Particles for Cinematic Mode */}
+      {/* Background Star Stream Particles for Cinematic Mode (Preserved 100%) */}
       <StarStreamBackground readingMode={settings.readingMode} theme={settings.theme} />
+
+      {/* Interactive Mode Exclusive: Live Dokkaebi Broadcast Stream HUD */}
+      {settings.readingMode === 'interactive' && (
+        <StarStreamChannelHUD
+          soundEnabled={settings.soundFxEnabled}
+          onToggleSound={() => updateSettings({ soundFxEnabled: !settings.soundFxEnabled })}
+        />
+      )}
 
       {/* Reader Header HUD */}
       <ReaderHeader
