@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: dark;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
@@ -11,32 +12,34 @@
 
 /* Safe area utility classes for Notch & Edge-to-Edge Android/iOS PWA */
 .safe-top {
-  padding-top: max(1rem, env(safe-area-inset-top));
+  padding-top: max(0.5rem, env(safe-area-inset-top));
 }
 
 .safe-bottom {
-  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
 .safe-left {
-  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-left: max(0.5rem, env(safe-area-inset-left));
 }
 
 .safe-right {
-  padding-right: max(1rem, env(safe-area-inset-right));
+  padding-right: max(0.5rem, env(safe-area-inset-right));
 }
 
-/* Smooth scrolling */
+/* Smooth scrolling and root color scheme */
 html {
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
-  color-scheme: dark;
+  color-scheme: dark !important;
+  background-color: #000000 !important;
 }
 
 body {
   margin: 0;
   padding: 0;
-  background-color: #000000;
+  background-color: #000000 !important;
+  color-scheme: dark !important;
   color: #f1f5f9;
   min-height: 100vh;
   min-height: 100dvh;
