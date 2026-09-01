@@ -194,15 +194,32 @@ export const ReaderView: React.FC<ReaderViewProps> = ({ chapterDoc, allChapters 
   }, [settings.theme, updateSettings]);
 
   const toggleFullscreen = async () => {
-    if (!document.fullscreenElement) {
+    const docEl = document.documentElement as any;
+    const doc = document as any;
+
+    if (!doc.fullscreenElement && !doc.webkitFullscreenElement && !doc.mozFullScreenElement && !doc.msFullscreenElement) {
       try {
-        await document.documentElement.requestFullscreen();
+        if (docEl.requestFullscreen) {
+          await docEl.requestFullscreen({ navigationUI: 'hide' } as any);
+        } else if (docEl.webkitRequestFullscreen) {
+          docEl.webkitRequestFullscreen();
+        } else if (docEl.mozRequestFullScreen) {
+          docEl.mozRequestFullScreen();
+        } else if (docEl.msRequestFullscreen) {
+          docEl.msRequestFullscreen();
+        }
       } catch (err) {
         console.error('Failed to enter fullscreen:', err);
       }
     } else {
-      if (document.exitFullscreen) {
-        await document.exitFullscreen();
+      if (doc.exitFullscreen) {
+        await doc.exitFullscreen();
+      } else if (doc.webkitExitFullscreen) {
+        doc.webkitExitFullscreen();
+      } else if (doc.mozCancelFullScreen) {
+        doc.mozCancelFullScreen();
+      } else if (doc.msExitFullscreen) {
+        doc.msExitFullscreen();
       }
     }
   };

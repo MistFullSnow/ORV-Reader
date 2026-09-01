@@ -20,6 +20,12 @@ export const metadata: Metadata = {
     statusBarStyle: 'black-translucent',
     title: 'ORV Reader',
   },
+  other: {
+    'mobile-web-app-capable': 'yes',
+    'apple-mobile-web-app-capable': 'yes',
+    'apple-mobile-web-app-status-bar-style': 'black-translucent',
+    'screen-orientation': 'natural',
+  },
   icons: {
     icon: '/favicon.ico',
     apple: '/icon512_rounded.png',
@@ -33,6 +39,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
+      <head>
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+      </head>
       <body className="font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
         {children}
 
