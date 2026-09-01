@@ -51,8 +51,8 @@ export const ChapterDrawer: React.FC<ChapterDrawerProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-800/80 px-4 py-3.5">
           <div className="flex items-center gap-2">
-            <Layers className="w-5 h-5 text-sky-400" />
-            <h2 className="font-semibold text-slate-100 font-sans text-base">Navigation</h2>
+            <img src="/orv-logo.png" alt="ORV Logo" className="h-6 object-contain" />
+            <h2 className="font-semibold text-slate-100 font-sans text-sm">Library</h2>
           </div>
           <button
             type="button"

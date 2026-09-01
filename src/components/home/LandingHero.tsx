@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { getStoredState } from '@/lib/storage';
-import { Sparkles, BookOpen, Layers, ArrowRight, Download, Share2, Compass } from 'lucide-react';
+import { Sparkles, BookOpen, ArrowRight, Compass } from 'lucide-react';
 
 export const LandingHero: React.FC = () => {
   const [lastReadChapter, setLastReadChapter] = useState<string | null>(null);
@@ -27,12 +27,14 @@ export const LandingHero: React.FC = () => {
         <span className="h-1.5 w-1.5 rounded-full bg-sky-400 animate-ping" />
       </div>
 
-      <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-100 font-sans leading-tight sm:leading-none">
-        Omniscient Reader's <br className="hidden sm:inline" />
-        <span className="bg-gradient-to-r from-sky-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
-          Viewpoint
-        </span>
-      </h1>
+      {/* Official ORV Logo */}
+      <div className="flex justify-center mb-6">
+        <img
+          src="/orv-logo.png"
+          alt="Omniscient Reader's Viewpoint Logo"
+          className="w-full max-w-[340px] sm:max-w-[420px] object-contain drop-shadow-[0_0_25px_rgba(56,189,248,0.45)] hover:scale-105 transition-transform duration-300"
+        />
+      </div>
 
       <p className="mt-5 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto font-reader leading-relaxed">
         "There are three ways to survive in a ruined world. Now, I have forgotten a few. But one thing is certain: you who are reading this will survive."
